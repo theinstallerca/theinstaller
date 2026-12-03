@@ -34,6 +34,7 @@ $email   = $clean('email', 150);
 $phone   = $clean('phone', 40);
 $project = $clean('project', 200);
 $service = $clean('service', 60);
+if ($service === '') { $service = 'Not specified'; }
 $message = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 3000);
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {

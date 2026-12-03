@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { services } from '../site';
+---
+<Base title="Page Not Found" description="This page doesn't exist. See Theinstaller's glazing, window and door installation services in Winnipeg." noindex>
+  <section class="section">
+    <div class="container notfound">
+      <p class="notfound-code">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">This page doesn't exist or has moved. Here is where to go instead:</p>
+      <p class="notfound-actions">
+        <a href="/" class="btn btn-solid">Back to home</a>
+        <a href="/contact" class="btn">Request a quote</a>
+      </p>
+      <ul class="notfound-links">
+        {services.map((s) => <li><a href={`/${s.slug}`}>{s.name}</a></li>)}
+        <li><a href="/projects">Projects</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

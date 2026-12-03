@@ -9,8 +9,8 @@ const partnerLogo = v('/thewindows-logo.svg');
 const partnerAlt = 'The Windows – residential PVC window replacement in Winnipeg';
 const partnerTitle = 'The Windows: PVC windows for homeowners in Winnipeg (thewindows.ca)';
 
-interface Props { title: string; description?: string; schemaExtra?: object[]; image?: string; }
-const { title, schemaExtra = [], image } = Astro.props;
+interface Props { title: string; description?: string; schemaExtra?: object[]; image?: string; noindex?: boolean; }
+const { title, schemaExtra = [], image, noindex = false } = Astro.props;
 const description = Astro.props.description ?? 'Commercial glazing contractor in Winnipeg. We install curtain wall, storefront entrances, office partitions, commercial and apartment windows, and steel doors.';
 const norm = (u: string) => u.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const current = norm(Astro.url.pathname);
@@ -56,7 +56,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Theinstaller</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Theinstaller" />
     <meta property="og:title" content={`${title} · Theinstaller`} />

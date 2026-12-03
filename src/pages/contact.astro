@@ -27,6 +27,7 @@ import { contact, phone, email, city, hours, facebook } from '../site';
             <div>
               <label for="service">Type of work</label>
               <select id="service" name="service">
+                <option value="" selected>Choose type of work…</option>
                 {contact.serviceOptions.map((p) => <option>{p}</option>)}
               </select>
             </div>

@@ -135,7 +135,7 @@ export const services: Service[] = [
     photoCats: ['pvc'],
     h1: 'Apartment window replacement in Winnipeg',
     title: 'Apartment PVC Window Replacement in Winnipeg',
-    description: 'PVC window replacement for apartment blocks and townhouses in Winnipeg. Supply and installation for the whole building, with windows from quality local suppliers.',
+    description: 'PVC window replacement for apartment blocks and townhouses in Winnipeg. Supply and installation for the whole building, with windows from local suppliers.',
     short: 'Full-building PVC window replacement for apartment blocks.',
     text: 'We supply and install PVC windows for apartment blocks and townhouses, done as one job for the whole building. The windows come from high-quality local suppliers, built to the sizes we measure.',
     more: [

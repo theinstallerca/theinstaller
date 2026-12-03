@@ -8,6 +8,20 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://theinstaller.ca%{REQUEST_URI} [L,R=301]
 
+# Clean page addresses (only for what the visitor typed, not for our own internal rewrite below):
+# /index.html -> /,  /about.html -> /about,  /about/ -> /about
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [L,R=301]
+RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?] [NC]
+RewriteCond %1 !^404$
+RewriteRule ^(.+)\.html$ /$1 [L,R=301]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# Our own page for addresses that don't exist.
+ErrorDocument 404 /404.html
+
 # Hotlink protection: other websites cannot display our photos straight from this server.
 # Requests with no referrer (typed address, privacy tools) and our two own sites are allowed.
 RewriteCond %{HTTP_REFERER} !^$

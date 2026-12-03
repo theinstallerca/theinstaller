@@ -305,3 +305,20 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .service-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
 .service-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.6rem 1.2rem; border: 1px solid var(--line); background: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; }
 .service-links a:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+/* 404 page */
+.notfound { text-align: center; max-width: 720px; }
+.notfound-code { font-size: clamp(4rem, 12vw, 7rem); font-weight: 300; color: var(--gold); line-height: 1; margin: 0 0 0.5rem; letter-spacing: 0.1em; }
+.notfound-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0; }
+.notfound-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; }
+.notfound-links a { color: var(--ink); font-size: 0.9rem; }
+
+/* Projects filters on phones: one row that scrolls sideways instead of a tall stack */
+@media (max-width: 640px) {
+  .filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -1.25rem 1.5rem; padding: 0 1.25rem 0.4rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* Phone number in the top bar: bigger tap area on phones */
+@media (max-width: 640px) { .topbar a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.75rem; } }
