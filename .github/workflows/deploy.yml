@@ -1,0 +1,58 @@
+# Deploys the site to theinstaller.ca after every push to main.
+# Does the same as cPanel → Git Version Control → "Update from Remote" + "Deploy HEAD Commit".
+# Needs the repository secret CPANEL_TOKEN (cPanel API token "github_deploy2").
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CPANEL_HOST: https://theinstaller.ca:2083
+      CPANEL_USER: wwwrvugc
+      REPO_ROOT: /home/wwwrvugc/repositories/theinstaller
+      CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+    steps:
+      - name: Check token
+        run: |
+          if [ -z "$CPANEL_TOKEN" ]; then echo "::error::Secret CPANEL_TOKEN is missing"; exit 1; fi
+
+      - name: Update from Remote
+        run: |
+          r=$(curl -sS --fail-with-body -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" \
+            --get --data-urlencode "repository_root=$REPO_ROOT" --data-urlencode "branch=main" \
+            "$CPANEL_HOST/execute/VersionControl/update")
+          echo "$r" | jq '{status, errors, head: .data.last_update.identifier}'
+          [ "$(echo "$r" | jq -r .status)" = "1" ] || { echo "::error::Update from Remote failed"; exit 1; }
+          head=$(echo "$r" | jq -r '.data.last_update.identifier // empty')
+          if [ -n "$head" ] && [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::warning::cPanel is at $head, this push is $GITHUB_SHA (a newer push may follow)"
+          fi
+
+      - name: Deploy HEAD Commit
+        run: |
+          r=$(curl -sS --fail-with-body -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" \
+            --get --data-urlencode "repository_root=$REPO_ROOT" \
+            "$CPANEL_HOST/execute/VersionControlDeployment/create")
+          echo "$r" | jq '{status, errors, deploy_id: .data.deploy_id}'
+          [ "$(echo "$r" | jq -r .status)" = "1" ] || { echo "::error::Deploy request failed"; exit 1; }
+          id=$(echo "$r" | jq -r .data.deploy_id)
+          for i in $(seq 1 40); do
+            sleep 3
+            t=$(curl -sS -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" \
+              "$CPANEL_HOST/execute/VersionControlDeployment/retrieve" \
+              | jq -c --arg id "$id" '.data[] | select((.deploy_id|tostring) == $id) | .timestamps')
+            echo "deploy $id: $t"
+            if echo "$t" | jq -e '.succeeded' >/dev/null 2>&1; then echo "Deployed."; exit 0; fi
+            if echo "$t" | jq -e '.failed or .canceled' >/dev/null 2>&1; then echo "::error::Deployment failed on the server"; exit 1; fi
+          done
+          echo "::error::Deployment did not finish within 2 minutes"; exit 1
