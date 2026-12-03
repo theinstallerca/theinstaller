@@ -1,6 +1,6 @@
 # Deploys the site to theinstaller.ca after every push to main.
 # Does the same as cPanel → Git Version Control → "Update from Remote" + "Deploy HEAD Commit".
-# Needs the repository secret CPANEL_TOKEN (cPanel API token "github_deploy2").
+# Needs the repository secret CPANEL_TOKEN (cPanel API token "github_deploy").
 name: Deploy to cPanel
 
 on:
