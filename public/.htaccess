@@ -14,6 +14,7 @@ RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [L,R=301]
 RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?] [NC]
 RewriteCond %1 !^404$
+RewriteCond %1 !^google[0-9a-f]+$
 RewriteRule ^(.+)\.html$ /$1 [L,R=301]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{REQUEST_FILENAME} !-d
