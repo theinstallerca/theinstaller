@@ -10,7 +10,7 @@ const { src, alt, sizes, class: cls, eager = false } = Astro.props;
 const base = src.replace(/\.jpe?g$/i, '');
 const file = (u: string) => join(process.cwd(), 'public', u);
 const { width, height } = await sharp(file(src)).metadata();
-const set = [480, 640, 960]
+const set = [480, 640, 680, 768, 960]
   .filter((w) => w < width! && existsSync(file(`${base}-${w}.webp`)))
   .map((w) => `${v(`${base}-${w}.webp`)} ${w}w`);
 if (existsSync(file(`${base}.webp`))) set.push(`${v(`${base}.webp`)} ${width}w`);
