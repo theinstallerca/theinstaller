@@ -1,0 +1,22 @@
+---
+// A photo from public/: WebP in several widths for browsers that take it (all current ones),
+// the JPG as the fallback. The WebP files come from tools/webp.mjs.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import sharp from 'sharp';
+import { v } from '../img';
+interface Props { src: string; alt: string; sizes: string; class?: string; eager?: boolean; }
+const { src, alt, sizes, class: cls, eager = false } = Astro.props;
+const base = src.replace(/\.jpe?g$/i, '');
+const file = (u: string) => join(process.cwd(), 'public', u);
+const { width, height } = await sharp(file(src)).metadata();
+const set = [480, 640, 960]
+  .filter((w) => w < width! && existsSync(file(`${base}-${w}.webp`)))
+  .map((w) => `${v(`${base}-${w}.webp`)} ${w}w`);
+if (existsSync(file(`${base}.webp`))) set.push(`${v(`${base}.webp`)} ${width}w`);
+---
+<picture>
+  {set.length > 0 && <source type="image/webp" srcset={set.join(', ')} sizes={sizes} />}
+  <img class={cls} src={v(src)} alt={alt} width={width} height={height}
+    loading={eager ? undefined : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding={eager ? undefined : 'async'} />
+</picture>

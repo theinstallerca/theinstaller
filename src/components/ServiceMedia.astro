@@ -1,9 +1,10 @@
 ---
 import GlazingArt from './GlazingArt.astro';
-import { v } from '../img';
+import Pic from './Pic.astro';
 interface Props { img?: string; alt: string; large?: boolean; }
 const { img, alt, large = false } = Astro.props;
 ---
 {img
-  ? <img src={v(`/images/projects/${img}${large ? '' : '-t'}.jpg`)} alt={alt} loading="lazy" />
+  ? <Pic src={`/images/projects/${img}${large ? '' : '-t'}.jpg`} alt={alt}
+      sizes={large ? '(max-width: 860px) calc(100vw - 2.5rem), 540px' : '(max-width: 600px) calc(100vw - 2.5rem), (max-width: 900px) 50vw, 370px'} />
   : <GlazingArt kind="doors" />}

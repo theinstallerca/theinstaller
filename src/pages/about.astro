@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { about, home } from '../site';
 import { v } from '../img';
+import Pic from '../components/Pic.astro';
 ---
 <Base title="About Us: Winnipeg Glazing Installers" description="Theinstaller supplies and installs curtain wall, storefront, office partitions, windows and doors in Winnipeg, for contractors and building owners.">
   <section class="section">
@@ -12,7 +13,7 @@ import { v } from '../img';
         <p>{about.p1}</p>
         <p>{about.p2}</p>
       </div>
-      <div class="media"><img src={v('/images/about.jpg')} alt="Glass unit being lifted into place by crane" loading="lazy" /></div>
+      <div class="media"><Pic src="/images/about.jpg" alt="Glass unit being lifted into place by crane" sizes="(max-width: 860px) calc(100vw - 2.5rem), 540px" /></div>
     </div>
   </section>
   <section class="section section-soft">

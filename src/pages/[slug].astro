@@ -4,6 +4,7 @@ import ServiceMedia from '../components/ServiceMedia.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { services, projects, home, photoCaption, photoAlt, type Service } from '../site';
 import { v } from '../img';
+import Pic from '../components/Pic.astro';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -75,7 +76,7 @@ const schema = [
             return (
               <figure>
                 <a href={v(`/images/projects/${p.img}.jpg`)} data-caption={caption}>
-                  <img src={v(`/images/projects/${p.img}-t.jpg`)} alt={photoAlt(p.cats, p.alt)} width="800" height="600" loading="lazy" />
+                  <Pic src={`/images/projects/${p.img}-t.jpg`} alt={photoAlt(p.cats, p.alt)} sizes="(max-width: 640px) calc(100vw - 2.5rem), 380px" />
                 </a>
               </figure>
             );
