@@ -323,3 +323,4 @@ img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 /* Phone number in the top bar: bigger tap area on phones */
 @media (max-width: 640px) { .topbar a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.75rem; } }
 picture { display: contents; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
