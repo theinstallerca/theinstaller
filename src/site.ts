@@ -145,7 +145,7 @@ export const services: Service[] = [
     list: ['Supply and installation', 'Whole-building window replacement', 'Apartment blocks and townhouses', 'Windows from high-quality local suppliers', 'Flashing, insulation and sealing'],
     faqs: [
       ['Where do the windows come from?', 'From high-quality local suppliers. They are made to order for each opening.'],
-      ['Do you replace windows in single houses?', 'Homeowner jobs are handled by our partner company, The Windows, at thewindows.ca.'],
+      ['Do you replace windows in single houses?', 'Homeowner jobs are handled by our partner company, thewindows, at thewindows.ca.'],
       outside,
     ],
   },
@@ -218,7 +218,7 @@ export const about = {
     'Straight answers about schedule and problems',
   ],
   resH: 'Residential windows',
-  resP: 'PVC windows for homeowners are handled by our partner company, The Windows.',
+  resP: 'PVC windows for homeowners are handled by our partner company, thewindows.',
 };
 
 export const contact = {

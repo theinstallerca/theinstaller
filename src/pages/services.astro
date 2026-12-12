@@ -20,9 +20,9 @@ import { v } from '../img';
             <ul class="checklist">{s.list.map((x) => <li>{x}</li>)}</ul>
             <p><a href={`/${s.slug}`} class="more">+ More about {s.name[0].toLowerCase() + s.name.slice(1)}</a></p>
             {s.key === 'pvc' && (
-              <a href="https://thewindows.ca" rel="noopener" class="partner-link partner-link-lg" title="The Windows: PVC windows for homeowners in Winnipeg (thewindows.ca)">
+              <a href="https://thewindows.ca" rel="noopener" class="partner-link partner-link-lg" title="thewindows: PVC windows for homeowners in Winnipeg (thewindows.ca)">
                 <span>Residential PVC windows →</span>
-                <img src={v('/thewindows-logo.svg')} alt="The Windows – residential PVC window replacement in Winnipeg" width="703" height="96" loading="lazy" />
+                <img src={v('/thewindows-logo.svg')} alt="thewindows – residential PVC window replacement in Winnipeg" width="703" height="96" loading="lazy" />
               </a>
             )}
           </div>
